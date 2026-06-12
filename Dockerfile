@@ -30,12 +30,19 @@ RUN apt-get update \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/*
 
-RUN useradd --create-home --shell /bin/bash --uid 1000 build \
- && mkdir -p /workspace \
- && chown build:build /workspace
+# Apptainer runs as the host user — the Dockerfile USER directive
+# is not honoured AND the bind mount maps host file ownership
+# verbatim. A non-root USER in the image creates a permission trap
+# (UID 1000 in the image can't read the project tree if the host
+# UID differs). Stay root ; the sandbox boundary is the workspace
+# μVM, not the container user.
 
-USER build
 WORKDIR /workspace
+# Apptainer exec uses non-login shells — guarantee the compiler
+# binaries are on PATH (debian's build-essential installs at
+# /usr/bin which is already in the base PATH, pinning it makes
+# the contract explicit).
+ENV PATH=/usr/local/bin:/usr/bin:${PATH}
 
 # Default : CMake + Ninja against the project root, output to
 # /workspace/.build/. Override via job ExtraArgs for Make-based or
