@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/openweft/brand/main/social/weft-loom-cpp.png" alt="weft-loom-cpp" width="720"></p>
+
 # weft-loom-cpp
 
 C/C++ compile sandbox for weft-loom (gcc + clang + cmake + make + ninja). Consumed by [weft-loom-server](https://github.com/openweft/weft-loom-server) via weft-agent when a compile job picks this language.
